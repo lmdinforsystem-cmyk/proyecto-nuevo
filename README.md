@@ -3,6 +3,10 @@
 </p>
 <h1>Elecciones Generales</h1>
 
+## Documentación
+
+- [Memoria técnica (PDF)](docs/memoria-tecnica.pdf)
+
 Aplicación web en React para elegir, en tono de humor, al presidente de la clase.
 
 Cada compañero se presenta como candidato con su partido, su eslogan y su propuesta. Durante la votación, la app muestra cada candidatura y **escucha por el micrófono los aplausos del público**. Al final, el aplauso se convierte en un parlamento de **100 escaños**.

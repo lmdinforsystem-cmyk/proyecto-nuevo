@@ -188,5 +188,13 @@
       "color": "#2D6A4F"
     }
   ],
-  "resultados": []
+  "resultados": [
+    {
+      "eleccionId": "2026-12-09T11:46:19.194Z",
+      "candidatoId": 1,
+      "puntos": 0,
+      "fecha": "2026-12-09T19:21:47.235Z",
+      "id": 1
+    }
+  ]
 }
