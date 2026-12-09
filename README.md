@@ -1,8 +1,7 @@
 <p align="center">
   <img src="public/favicon.svg" alt="Logo del Aplausómetro" width="80" />
 </p>
-
-<h1 align="center">Aplausómetro: La elección del presidente</h1>
+<h1>Elecciones Generales</h1>
 
 Aplicación web en React para elegir, en tono de humor, al presidente de la clase.
 
@@ -23,7 +22,18 @@ Cada compañero se presenta como candidato con su partido, su eslogan y su propu
 - **Web Audio API**: para escuchar y medir los aplausos con el micrófono
 - **localStorage**: guarda la configuración, la votación en curso y el historial de rondas
 
+## Requisitos del proyecto
+
+| Requisito | Dónde está |
+|---|---|
+| API | `db.json` + `src/api/candidatos.js` (GET de candidatos, POST y GET de resultados) |
+| Hooks | `useState`, `useEffect`, `useRef` y los hooks propios `useCandidatos`, `useAplausometro`, `useLocalStorage` y `useRuta` |
+| localStorage | Claves `config`, `partida` e `historial` |
+| Componentes | 13 componentes en `src/components`, cada uno con su CSS |
+
 ## Instalación
+
+Necesitas **Node.js 20 o superior** y un **micrófono**.
 
 ```bash
 git clone https://github.com/lmdinforsystem-cmyk/EleccionesGenerales.git
@@ -44,9 +54,9 @@ El navegador pedirá permiso para usar el micrófono.
 
 ## Equipo
 
-- Leticia Medina
-- Cecilia Ramos
-- Jon Mikel Arias
+- **Leticia Medina**: API, datos y candidaturas
+- **Cecilia Ramos**: [su parte]
+- **Jon Mikel Arias**: [su parte]
 
 ---
 
