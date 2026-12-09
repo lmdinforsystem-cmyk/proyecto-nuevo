@@ -26,8 +26,8 @@ Cada compañero se presenta como candidato con su partido, su eslogan y su propu
 ## Instalación
 
 ```bash
-git clone https://github.com/lmdinforsystem-cmyk/vote-for-president.git
-cd vote-for-president
+git clone https://github.com/lmdinforsystem-cmyk/EleccionesGenerales.git
+cd EleccionesGenerales
 npm install
 ```
 
