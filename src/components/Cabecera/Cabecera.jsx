@@ -6,7 +6,12 @@ export default function Cabecera({ mostrarHistorial = false }) {
   return (
     <header className="cabecera">
       <a className="marca" href="#inicio">
-        VOTE FOR <span>PRESIDENT</span>
+        <img
+          className="logo__foto"
+          src="/logos/logo.png"
+          width="50"
+          height="50"
+        />
       </a>
 
       <p className="cabecera-edicion">
