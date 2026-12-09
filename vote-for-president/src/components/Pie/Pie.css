@@ -1,0 +1,25 @@
+/* Pie de página */
+
+.pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 16px;
+    min-height: 40px;
+    padding: 10px 5vw;
+    color: var(--gris);
+    font-size: 9px;
+    letter-spacing: 0.04em;
+}
+
+.pie a {
+    font-weight: 700;
+}
+
+@media (max-width: 540px) {
+
+    .pie {
+        flex-wrap: wrap;
+    }
+}

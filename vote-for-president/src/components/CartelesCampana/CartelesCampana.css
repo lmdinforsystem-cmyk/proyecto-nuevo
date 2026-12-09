@@ -1,0 +1,87 @@
+/* Carrusel de carteles de campaña */
+
+.carteles-campana {
+    width: 100%;
+    margin: clamp(1.5rem, 4vw, 3rem) auto;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid var(--borde, #dce0ec);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--azul, #121b48);
+    text-align: center;
+}
+
+.carteles-campana h2 {
+    margin: 0 0 0.75rem;
+}
+
+.carteles-campana__visor {
+    /* Limita la altura del cartel a un 68 % de la pantalla en formato 3:2. */
+    position: relative;
+    width: min(100%, 900px, 102svh);
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    margin: 0.75rem auto 0;
+    padding: 0;
+    border-radius: 10px;
+    background: #19192a;
+    list-style: none;
+}
+
+
+.carteles-campana__visor img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#pausar-carteles:checked~.carteles-campana__visor li {
+    animation-play-state: paused;
+}
+
+.carteles-campana__visor li {
+    position: absolute;
+    inset: 0;
+    transform: translateX(100%);
+    animation: pasar-cartel 93.5s ease-in-out infinite;
+    animation-delay: calc(var(--orden) * 5.5s - 0.5s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #pausar-carteles {
+        display: none;
+    }
+
+    .carteles-campana__visor {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+
+    .carteles-campana__visor li {
+        position: static;
+        flex: 0 0 100%;
+        min-width: 0;
+        transform: none;
+        animation: none;
+        scroll-snap-align: start;
+    }
+}
+
+@keyframes pasar-cartel {
+    0% {
+        transform: translateX(100%);
+    }
+
+    0.534759%,
+    5.882353% {
+        transform: translateX(0);
+    }
+
+    6.417112%,
+    100% {
+        transform: translateX(-100%);
+    }
+}

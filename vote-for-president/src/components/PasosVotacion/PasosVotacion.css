@@ -1,0 +1,55 @@
+/* Indicador de pasos 01 · 02 · 03 */
+
+.pasos-votacion {
+    display: flex;
+    gap: 30px;
+    margin: 0 0 30px;
+    padding: 18px 0;
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+    list-style: none;
+}
+
+.pasos-votacion li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.pasos-votacion li>span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--borde);
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.pasos-votacion .pasos-votacion__actual {
+    color: var(--azul);
+    font-weight: 800;
+}
+
+.pasos-votacion__actual>span {
+    border-color: var(--azul) !important;
+    background: var(--azul);
+    color: white;
+}
+
+@media (max-width: 540px) {
+
+    .pasos-votacion {
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .pasos-votacion li {
+        flex-direction: column;
+        gap: 7px;
+        font-size: 11px;
+    }
+}

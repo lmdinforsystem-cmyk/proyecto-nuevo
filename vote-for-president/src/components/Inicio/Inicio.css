@@ -1,0 +1,762 @@
+/* Portada: titulares tipo televisión, foto y accesos */
+
+.inicio {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    flex: 1;
+    gap: 22px;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 22px 5vw;
+}
+
+.portada {
+    display: grid;
+    grid-template-columns: 0.85fr 1.3fr;
+    align-items: center;
+    min-height: 0;
+    gap: 24px;
+}
+
+.portada-texto {
+    position: relative;
+    z-index: 1;
+}
+
+.fecha-grande {
+    font-size: clamp(90px, 17vh, 185px);
+    font-weight: 950;
+    letter-spacing: -0.095em;
+    line-height: 0.95;
+}
+
+.fecha-grande>span {
+    color: var(--rojo);
+}
+.portada-imagen {
+    position: relative;
+    align-self: stretch;
+    min-height: 0;
+    overflow: hidden;
+    background: #e9edf6;
+}
+
+.portada-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+}
+.accesos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.acceso {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+    padding: 22px 26px;
+    border: 1px solid var(--borde);
+    background: white;
+    transition: transform 180ms ease;
+}
+
+.acceso:hover {
+    transform: translateY(-3px);
+}
+
+.acceso-etiqueta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.acceso h2 {
+    margin: 8px 0 0;
+    font-size: clamp(20px, 2.2vw, 30px);
+    letter-spacing: -0.045em;
+}
+
+.flecha {
+    font-size: 34px;
+}
+
+.acceso-votar {
+    isolation: isolate;
+    border-color: var(--rojo);
+    background: var(--rojo);
+    color: white;
+    animation: impulso 2.8s ease-in-out infinite;
+}
+.acceso-votar::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(110deg,
+            transparent 30%,
+            #ffffff24 48%,
+            transparent 66%);
+    background-size: 300% 100%;
+    content: "";
+    animation: destello 4s ease-in-out infinite;
+}
+
+.flecha-votar {
+    animation: avanzar 1.8s ease-in-out infinite;
+}
+.banda {
+    flex-shrink: 0;
+    overflow: hidden;
+    padding: 9px 0;
+    background: var(--azul);
+    color: white;
+}
+
+.banda-contenido {
+    display: flex;
+    width: max-content;
+    animation: desplazar 26s linear infinite;
+}
+
+.banda-contenido span {
+    flex-shrink: 0;
+    padding-right: 36px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+}
+
+@media (min-width: 901px) and (min-height: 650px) {
+
+    .inicio {
+        min-height: 0;
+    }
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+
+    .inicio {
+        gap: 16px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    .fecha-grande {
+        font-size: 110px;
+    }
+
+    .acceso {
+        padding: 16px 22px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .inicio {
+        display: block;
+        padding-top: 28px;
+        padding-bottom: 28px;
+    }
+
+    .portada {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .fecha-grande {
+        font-size: 110px;
+    }
+
+    .portada-imagen {
+        height: 330px;
+    }
+
+    .accesos {
+        margin-top: 24px;
+        gap: 14px;
+    }
+
+    .acceso {
+        padding: 20px;
+    }
+
+    .acceso h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 540px) {
+
+    .accesos {
+        grid-template-columns: 1fr;
+    }
+
+    .portada-imagen {
+        height: 280px;
+    }
+}
+.titulares-tv {
+    margin-top: 16px;
+}
+
+.titulares-tv__diapositivas {
+    display: grid;
+}
+
+.titulares-tv__diapositiva {
+    grid-area: 1 / 1;
+    align-self: start;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: titular-tv 24s infinite;
+}
+
+.titulares-tv__categoria {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--gris);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.titulares-tv__diapositiva h2 {
+    margin: 0;
+    font-size: clamp(28px, 3.2vw, 46px);
+    font-weight: 900;
+    letter-spacing: -0.055em;
+    line-height: 1.07;
+}
+
+.titulares-tv__diapositiva em {
+    color: var(--rojo);
+    font-style: normal;
+}
+
+.titulares-tv__diapositiva p {
+    max-width: 340px;
+    margin: 14px 0 0;
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.titulares-tv__diapositiva:nth-child(2) {
+    animation-delay: -18s;
+}
+
+.titulares-tv__diapositiva:nth-child(3) {
+    animation-delay: -12s;
+}
+
+.titulares-tv__diapositiva:nth-child(4) {
+    animation-delay: -6s;
+}
+.titulares-tv__indicadores {
+    display: flex;
+    gap: 7px;
+    margin-top: 20px;
+}
+
+.titulares-tv__indicadores span {
+    width: 28px;
+    height: 3px;
+    background: var(--borde);
+    animation: indicador-tv 24s infinite;
+}
+
+.titulares-tv__indicadores span:nth-child(2) {
+    animation-delay: -18s;
+}
+
+.titulares-tv__indicadores span:nth-child(3) {
+    animation-delay: -12s;
+}
+
+.titulares-tv__indicadores span:nth-child(4) {
+    animation-delay: -6s;
+}
+.titulares-tv:hover .titulares-tv__diapositiva,
+.titulares-tv:hover .titulares-tv__indicadores span {
+    animation-play-state: paused;
+}
+@media (min-width: 901px) and (max-height: 760px) {
+    .titulares-tv__diapositiva h2 {
+        font-size: 32px;
+    }
+
+    .titulares-tv__categoria {
+        margin-bottom: 8px;
+    }
+
+    .titulares-tv__diapositiva p {
+        margin-top: 10px;
+        font-size: 13px;
+    }
+
+    .titulares-tv__indicadores {
+        margin-top: 12px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .titulares-tv__diapositiva {
+        animation: none;
+        transform: none;
+    }
+
+    .titulares-tv__diapositiva:first-child {
+        opacity: 1;
+    }
+
+    .titulares-tv__diapositiva:not(:first-child),
+    .titulares-tv__indicadores {
+        display: none;
+    }
+}
+.portada {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 30px;
+}
+
+.fecha-grande {
+    font-size: clamp(110px, 19vh, 195px);
+}
+
+.titulares-tv {
+    margin-top: 20px;
+}
+
+.titulares-tv__categoria {
+    color: var(--azul);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+}
+
+.titulares-tv__diapositiva h2 {
+    font-size: clamp(36px, 4vw, 58px);
+    line-height: 1.02;
+}
+
+.titulares-tv__diapositiva p {
+    max-width: 430px;
+    font-size: 17px;
+}
+
+.titulares-tv__indicadores span {
+    width: 40px;
+    height: 4px;
+}
+.accesos {
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: stretch;
+    gap: 24px;
+}
+
+.acceso-candidatos {
+    background: #ffffff;
+}
+
+.acceso-votar {
+    overflow: hidden;
+    min-height: 112px;
+    padding: 24px 32px;
+    border: 2px solid #b60f30;
+    background: linear-gradient(110deg, #c90e37, #f2264e);
+    box-shadow: 0 8px 0 #9e1230, 0 15px 28px #ec214530;
+    animation: impulso-voto 3s ease-in-out infinite;
+}
+
+.acceso-votar h2 {
+    margin-top: 7px;
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 900;
+    letter-spacing: -0.045em;
+}
+
+.acceso-votar .acceso-etiqueta {
+    font-size: 11px;
+}
+
+.acceso-votar .flecha {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    border: 1px solid #ffffff70;
+    border-radius: 50%;
+    background: #ffffff18;
+    font-size: 36px;
+}
+
+.acceso-votar:hover {
+    transform: translateY(-4px);
+    animation-play-state: paused;
+    box-shadow: 0 12px 0 #9e1230, 0 20px 34px #ec214540;
+}
+
+.acceso-votar:active {
+    transform: translateY(4px);
+    box-shadow: 0 3px 0 #9e1230;
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+    .fecha-grande {
+        font-size: 112px;
+    }
+
+    .titulares-tv {
+        margin-top: 12px;
+    }
+
+    .titulares-tv__categoria {
+        margin-bottom: 8px;
+        font-size: 10px;
+    }
+
+    .titulares-tv__diapositiva h2 {
+        font-size: clamp(34px, 3.5vw, 46px);
+    }
+
+    .titulares-tv__diapositiva p {
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    .titulares-tv__indicadores {
+        margin-top: 12px;
+    }
+
+    .acceso-votar {
+        min-height: 96px;
+        padding: 18px 26px;
+    }
+
+    .acceso-votar h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 900px) {
+    .portada {
+        grid-template-columns: 1fr;
+    }
+
+    .titulares-tv__diapositiva h2 {
+        font-size: clamp(36px, 7vw, 54px);
+    }
+
+    .accesos {
+        grid-template-columns: 1fr;
+    }
+
+    .acceso-votar {
+        min-height: 112px;
+    }
+}
+
+@media (max-width: 540px) {
+    .acceso-votar {
+        padding: 22px;
+    }
+
+    .acceso-votar h2 {
+        font-size: 28px;
+    }
+
+    .acceso-votar .flecha {
+        width: 44px;
+        height: 44px;
+        font-size: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .acceso-votar,
+    .acceso-votar::before,
+    .flecha-votar {
+        animation: none !important;
+    }
+}
+.urna-voto {
+    display: block;
+    flex-shrink: 0;
+    width: 82px;
+    height: 90px;
+}
+
+.urna-voto svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.urna-voto__papeleta {
+    transform: translateY(0);
+    transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.acceso-votar:hover .urna-voto__papeleta,
+.acceso-votar:focus-visible .urna-voto__papeleta {
+    transform: translateY(67px);
+}
+@media (max-width: 540px) {
+    .urna-voto {
+        width: 66px;
+        height: 73px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .urna-voto__papeleta {
+        transition: none;
+    }
+}
+
+.urna-voto__papeleta {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: scale 200ms ease;
+    animation: introducir-papeleta 2.4s ease-in-out infinite;
+}
+
+.acceso-votar:hover .urna-voto__papeleta,
+.acceso-votar:focus-visible .urna-voto__papeleta {
+    scale: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .urna-voto__papeleta {
+        animation: none !important;
+        transition: none;
+        transform: none !important;
+        opacity: 1;
+    }
+}
+
+@media (min-width: 901px) {
+    .portada {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+        gap: 20px;
+    }
+
+    .portada-texto {
+        min-width: 0;
+    }
+
+    .portada-imagen {
+        min-width: 0;
+    }
+
+    .portada-imagen img {
+        object-position: center;
+    }
+}
+.pagina-inicio .jornada-electoral {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    isolation: isolate;
+    overflow: hidden;
+    background: #19192a;
+}
+
+.pagina-inicio .jornada-electoral>.jornada-electoral__foto {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+.pagina-inicio .galeria-carteles {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    padding: 0.85rem 0.75rem 0.3rem;
+    color: #fff;
+    background: linear-gradient(to top,
+            #111122 0%,
+            #111122e8 70%,
+            transparent 100%);
+}
+
+.pagina-inicio .galeria-carteles__titulo {
+    margin: 0 0 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.pagina-inicio .galeria-carteles__pista {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0 0 0.35rem;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: #a29bb2 #252539;
+}
+
+.pagina-inicio .galeria-carteles__pista:focus-visible {
+    outline: 2px solid #ffcf55;
+    outline-offset: 2px;
+}
+
+.pagina-inicio .galeria-carteles__pista li {
+    flex: 0 0 clamp(5.25rem, 8vw, 7rem);
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.pagina-inicio .galeria-carteles__pista img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+    .pagina-inicio .jornada-electoral>.jornada-electoral__foto {
+        height: auto;
+    }
+
+    .pagina-inicio .galeria-carteles {
+        position: static;
+        padding-top: 0.65rem;
+        background: #111122;
+    }
+}
+
+@keyframes impulso {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 #ec214500;
+    }
+
+    50% {
+        box-shadow: 0 0 0 7px #ec21451a;
+    }
+}
+
+@keyframes destello {
+
+    0%,
+    20% {
+        background-position: 100% 0;
+    }
+
+    70%,
+    100% {
+        background-position: 0 0;
+    }
+}
+
+@keyframes avanzar {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes desplazar {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes titular-tv {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    3%,
+    22% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    25%,
+    100% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes indicador-tv {
+
+    0%,
+    24.9% {
+        background: var(--rojo);
+    }
+
+    25%,
+    100% {
+        background: var(--borde);
+    }
+}
+
+@keyframes impulso-voto {
+
+    0%,
+    100% {
+        box-shadow:
+            0 8px 0 #9e1230,
+            0 15px 28px #ec214530,
+            0 0 0 0 #ec214500;
+    }
+
+    50% {
+        box-shadow:
+            0 8px 0 #9e1230,
+            0 15px 34px #ec214550,
+            0 0 0 7px #ec214514;
+    }
+}
+
+@keyframes introducir-papeleta {
+
+    0%,
+    15% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    65%,
+    80% {
+        transform: translateY(67px);
+        opacity: 1;
+    }
+
+    85% {
+        transform: translateY(67px);
+        opacity: 0;
+    }
+
+    86%,
+    100% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+}

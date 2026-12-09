@@ -1,0 +1,192 @@
+{
+  "candidatos": [
+    {
+      "id": 1,
+      "nombre": "Ada Leticia Medina",
+      "foto": "/candidatos/ada-leticia-medina.jpg",
+      "cartel": "/carteles/ada-leticia-medina.webp",
+      "partido": "Compromiso Nacional",
+      "logo": "/logos/compromiso-nacional.png",
+      "eslogan": "Menos promesas, más compromiso",
+      "propuesta": "Tolerancia cero ante la infidelidad. Exigiremos responsabilidad afectiva y el cumplimiento de todas las promesas realizadas.",
+      "color": "#E6BEFF"
+    },
+    {
+      "id": 2,
+      "nombre": "Adrián Baile",
+      "foto": "/candidatos/adrian-baile.jpg",
+      "cartel": "/carteles/adrian-baile.webp",
+      "partido": "Frente Desmoralizado",
+      "logo": "/logos/frente-desmoralizado.png",
+      "eslogan": "Bastante tenemos con existir",
+      "propuesta": "Suprimiremos las clases después de comer, instauraremos la siesta obligatoria y garantizaremos un sofá giratorio para cada estudiante.",
+      "color": "#E6194B"
+    },
+    {
+      "id": 3,
+      "nombre": "Ainara Uranga",
+      "foto": "/candidatos/ainara-uranga.jpg",
+      "cartel": "/carteles/ainara-uranga.webp",
+      "partido": "Mutriku Sin Escalas",
+      "logo": "/logos/mutriku-sin-escalas.png",
+      "eslogan": "Hurrengo geltokia, Mutriku!",
+      "propuesta": "Estableceremos una línea de autobús directa entre Mutriku y Bilbao, eliminando paradas innecesarias y reduciendo los tiempos de desplazamiento.",
+      "color": "#3CB44B"
+    },
+    {
+      "id": 4,
+      "nombre": "Andrés Felipe Rincón",
+      "foto": "/candidatos/andres-felipe-rincon.jpg",
+      "cartel": "/carteles/andres-felipe-rincon.webp",
+      "partido": "Colombia Indivisible",
+      "logo": "/logos/colombia-indivisible.png",
+      "eslogan": "Hágale, my Lidel",
+      "propuesta": "Defenderemos sin concesiones la soberanía colombiana sobre San Andrés. Fue, es y será siempre Colombia.",
+      "color": "#4363D8"
+    },
+    {
+      "id": 5,
+      "nombre": "Boris Medina",
+      "foto": "/candidatos/boris-medina.jpg",
+      "cartel": "/carteles/boris-medina.webp",
+      "partido": "Una y Nos Vamos",
+      "logo": "/logos/una-y-nos-vamos.png",
+      "eslogan": "¡Qué más da! Si estamos a gusto",
+      "propuesta": "Garantizaremos rondas ilimitadas los viernes. Si quedan metros, quedan rondas. La incorporación de la escalada a todos los proyectos académicos.",
+      "color": "#F58231"
+    },
+    {
+      "id": 6,
+      "nombre": "Carmen Asensio",
+      "foto": "/candidatos/carmen-asensio.jpg",
+      "cartel": "/carteles/carmen-asensio.webp",
+      "partido": "Una Diapo +",
+      "logo": "/logos/una-diapo-mas.png",
+      "eslogan": "Lo bueno no siempre es breve",
+      "propuesta": "Estableceremos una duración mínima de 45 minutos por presentación. Ninguna idea ni diapositiva se quedará sin explicar.",
+      "color": "#911EB4"
+    },
+    {
+      "id": 7,
+      "nombre": "Danel Lafuente",
+      "foto": "/candidatos/danel-lafuente.jpg",
+      "cartel": "/carteles/danel-lafuente.webp",
+      "partido": "Lafuentedanel.com",
+      "logo": "/logos/lafuentedanel-com.png",
+      "eslogan": "Una última cosa de teoría",
+      "propuesta": "Implantaremos Linux como sistema operativo oficial y estableceremos la terminal como única vía autorizada para crear directorios.",
+      "color": "#42D4F4"
+    },
+    {
+      "id": 8,
+      "nombre": "Eder Gaspar",
+      "foto": "/candidatos/eder-gaspar.jpg",
+      "cartel": "/carteles/eder-gaspar.webp",
+      "partido": "Most Wanted",
+      "logo": "/logos/most-wanted.png",
+      "eslogan": "Siempre papi, nunca inpapi",
+      "propuesta": "Implantaremos un código de vestimenta basado en prendas de marca y perfumes de calidad, elevando los estándares de elegancia del bootcamp.",
+      "color": "#F032E6"
+    },
+    {
+      "id": 9,
+      "nombre": "Eneko Córdoba",
+      "foto": "/candidatos/eneko-cordoba.jpg",
+      "cartel": "/carteles/eneko-cordoba.webp",
+      "partido": "Solución Molar",
+      "logo": "/logos/solucion-molar.png",
+      "eslogan": "Es hora de reaccionar",
+      "propuesta": "Mejoraremos la química entre compañeros e incorporaremos una dosis diaria de sudoku para combatir el estrés. Y si no salimos elegidos, ¡ácido un placer!",
+      "color": "#B8CC24"
+    },
+    {
+      "id": 10,
+      "nombre": "Esther Uclés",
+      "foto": "/candidatos/esther-ucles.jpg",
+      "cartel": "/carteles/esther-ucles.webp",
+      "partido": "Aplauso Popular",
+      "logo": "/logos/aplauso-popular.png",
+      "eslogan": "Per tu, per mi i pel que passe en aquestes eleccions",
+      "propuesta": "Instauraremos el aplauso como reconocimiento institucional ante cualquier intervención, desplazamiento o acontecimiento cotidiano.",
+      "color": "#469990"
+    },
+    {
+      "id": 11,
+      "nombre": "Giovanni Iacovone",
+      "foto": "/candidatos/giovanni-iacovone.jpg",
+      "cartel": "/carteles/giovanni-iacovone.webp",
+      "partido": "DemocrazIA",
+      "logo": "/logos/democrazia.png",
+      "eslogan": "Più token, meno problemi",
+      "propuesta": "Garantizaremos el acceso gratuito e ilimitado a la inteligencia artificial. Los tokens serán un derecho, no un privilegio.",
+      "color": "#9A6324"
+    },
+    {
+      "id": 12,
+      "nombre": "Jesus Cabado",
+      "foto": "/candidatos/jesus-cabado.jpg",
+      "cartel": "/carteles/jesus-cabado.webp",
+      "partido": "Justificante Democrático",
+      "logo": "/logos/justificante-democratico.png",
+      "eslogan": "Vuestro voto también cuenta para el weekly",
+      "propuesta": "Apostaremos por la flexibilidad horaria y la libre negociación de justificantes. Toda ausencia tendrá una explicación y toda explicación será negociable.",
+      "color": "#808000"
+    },
+    {
+      "id": 13,
+      "nombre": "Jon Mikel Arias",
+      "foto": "/candidatos/jon-mikel-arias.jpg",
+      "cartel": "/carteles/jon-mikel-arias.webp",
+      "partido": "Full Stalk",
+      "logo": "/logos/full-stalk.png",
+      "eslogan": "No todas las conexiones necesitan una API",
+      "propuesta": "Impulsaremos la colaboración entre los distintos cursos del bootcamp, ampliando los talleres y encuentros conjuntos, con especial interés en fortalecer los vínculos con Data.",
+      "color": "#FFD700"
+    },
+    {
+      "id": 14,
+      "nombre": "Maria Cecilia Ramos",
+      "foto": "/candidatos/maria-cecilia-ramos.jpg",
+      "cartel": "/carteles/maria-cecilia-ramos.webp",
+      "partido": "Parte Poopular",
+      "logo": "/logos/parte-poopular.png",
+      "eslogan": "El pueblo tiene derecho a saber",
+      "propuesta": "Defenderemos la transparencia informativa y garantizaremos que toda información de interés colectivo circule con rapidez, independientemente de su carácter oficial o extraoficial.",
+      "color": "#FF6F91"
+    },
+    {
+      "id": 15,
+      "nombre": "Markel Etxebarria",
+      "foto": "/candidatos/markel-etxebarria.jpg",
+      "cartel": "/carteles/markel-etxebarria.webp",
+      "partido": "Falange Española de los JSON",
+      "logo": "/logos/falange-espanola-de-los-json.png",
+      "eslogan": "Una, grande y sin IA",
+      "propuesta": "Erradicaremos la dependencia de la inteligencia artificial en las aulas e implantaremos Ikasbot como herramienta educativa oficial. Recuperaremos el pensamiento crítico y la autonomía del programador.",
+      "color": "#7B8FA1"
+    },
+    {
+      "id": 16,
+      "nombre": "Ruth Martinez",
+      "foto": "/candidatos/ruth-martinez.jpg",
+      "cartel": "/carteles/ruth-martinez.webp",
+      "partido": "Soy Ruth",
+      "logo": "/logos/soy-ruth.png",
+      "eslogan": "Yo no pierdo. Gobierno.",
+      "propuesta": "Ejecutaremos un plan de expulsión masiva de vainillas, garantizando un entorno libre de personalidades insípidas y actitudes aburridas.",
+      "color": "#A080C0"
+    },
+    {
+      "id": 17,
+      "nombre": "Xabier Aldana",
+      "foto": "/candidatos/xabier-aldana.jpg",
+      "cartel": "/carteles/xabier-aldana.webp",
+      "partido": "Radio Libre",
+      "logo": "/logos/radio-libre.png",
+      "eslogan": "La política a otra frecuencia",
+      "propuesta": "Convertiremos la radio alemana en la emisora oficial del bootcamp. Más rock, más reggae y menos ruido político.",
+      "color": "#2D6A4F"
+    }
+  ],
+  "resultados": []
+}

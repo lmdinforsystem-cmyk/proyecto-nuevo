@@ -1,0 +1,266 @@
+/* Cabina de votación con el medidor de aguja */
+
+.cabina {
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid var(--borde);
+    background: white;
+}
+
+.cabina__cabecera>p {
+    margin: 0 0 10px;
+    color: var(--rojo);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.cabina__cabecera h2 {
+    margin: 0 0 26px;
+    font-size: 29px;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+}
+
+.voto-simulado {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.cabina__estado {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #edf1fa;
+    color: #35527c;
+    font-size: 9px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.05em;
+}
+
+.cabina__estado>span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.cabina__estado--medicion {
+    display: none;
+    background: #e7f4ed;
+    color: #226442;
+}
+
+.cabina__medidor {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin: 20px auto 0;
+}
+
+.cabina__aguja {
+    transform: rotate(0deg);
+    transform-origin: 160px 160px;
+}
+
+.cabina__tiempo {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    margin: 12px 0 24px;
+}
+
+.cabina__tiempo>strong {
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+
+.cabina__tiempo>strong>span {
+    margin-left: 4px;
+    color: var(--gris);
+    font-size: 20px;
+}
+
+.cabina__tiempo>span {
+    color: var(--gris);
+    font-size: 11px;
+}
+
+.cabina__boton {
+    display: block;
+    padding: 18px;
+    border-bottom: 5px solid #a51230;
+    background: var(--rojo);
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+}
+
+.cabina__boton:hover {
+    background: #d7193c;
+}
+
+.cabina__texto-repetir {
+    display: none;
+}
+
+.cabina__indicacion {
+    margin: 12px 0 0;
+    color: var(--gris);
+    font-size: 11px;
+    text-align: center;
+}
+
+.cabina__resultado {
+    display: none;
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid #b9d1f6;
+    background: #eef4fe;
+    text-align: center;
+}
+
+.cabina__resultado>span {
+    color: #41638e;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.cabina__resultado>strong {
+    display: block;
+    margin-top: 8px;
+    color: #245cbb;
+    font-size: 42px;
+    letter-spacing: -0.04em;
+}
+
+.cabina__resultado small {
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+.cabina__resultado p {
+    margin-bottom: 0;
+    color: var(--gris);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.cabina__ver-resultados {
+    display: block;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--borde);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.cabina__nota {
+    margin: 18px 0 0;
+    color: var(--gris);
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+.voto-simulado:checked~.cabina__medicion .cabina__estado--preparado,
+.voto-simulado:checked~.cabina__boton .cabina__texto-iniciar {
+    display: none;
+}
+
+.voto-simulado:checked~.cabina__medicion .cabina__estado--medicion {
+    display: flex;
+}
+
+.voto-simulado:checked~.cabina__boton .cabina__texto-repetir {
+    display: inline;
+}
+
+.voto-simulado:checked~.cabina__resultado {
+    display: block;
+}
+
+.voto-simulado:checked~.cabina__medicion .cabina__aguja {
+    animation: aguja-demostracion 2.6s ease-in-out infinite;
+}
+
+.voto-simulado:focus-visible~.cabina__boton {
+    outline: 3px solid #2967ee;
+    outline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+
+    .cabina__medidor {
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .cabina {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .voto-simulado:checked~.cabina__medicion .cabina__aguja {
+        animation: none !important;
+        transform: rotate(90deg);
+    }
+}
+
+@keyframes aguja-demostracion {
+
+    0%,
+    100% {
+        transform: rotate(35deg);
+    }
+
+    20% {
+        transform: rotate(105deg);
+    }
+
+    40% {
+        transform: rotate(75deg);
+    }
+
+    60% {
+        transform: rotate(145deg);
+    }
+
+    80% {
+        transform: rotate(95deg);
+    }
+}
+
+/* Ajustes para React: el botón era un <label> en el prototipo */
+.cabina__boton {
+    width: 100%;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cabina__boton:disabled {
+    cursor: progress;
+    opacity: 0.7;
+}
+
+/* Casilla oculta que controla los estados visuales */
+.voto-simulado {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}

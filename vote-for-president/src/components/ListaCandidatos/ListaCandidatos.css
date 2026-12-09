@@ -1,0 +1,95 @@
+/* Página del catálogo de candidaturas */
+
+.catalogo {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 5vw 48px;
+}
+
+.catalogo__navegacion {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.catalogo__navegacion a:last-child {
+    color: var(--rojo);
+}
+
+.catalogo__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 32px;
+    margin: 40px 0 32px;
+}
+
+.catalogo__etiqueta {
+    margin: 0 0 14px;
+    color: var(--rojo);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.catalogo__cabecera h1 {
+    margin: 0;
+    font-size: clamp(30px, 3.5vw, 48px);
+    line-height: 1.08;
+}
+
+.catalogo__cabecera>p {
+    margin: 0;
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.catalogo__cierre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 32px;
+    padding: 24px;
+    background: var(--azul);
+    color: white;
+}
+
+.catalogo__cierre p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.catalogo__cierre a {
+    padding: 14px 20px;
+    background: var(--rojo);
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+}
+
+@media (max-width: 650px) {
+
+    .catalogo__cabecera,
+    .catalogo__cierre {
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .catalogo__cabecera {
+        margin-top: 30px;
+        gap: 18px;
+    }
+
+    .catalogo__cierre a {
+        width: 100%;
+    }
+}
+.catalogo__cierre {
+    margin: 0 0 32px;
+}

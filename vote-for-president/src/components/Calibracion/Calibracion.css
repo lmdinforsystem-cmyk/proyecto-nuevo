@@ -1,0 +1,348 @@
+/* Página de preparación: ajustes y calibración */
+
+.preparacion {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 5vw 48px;
+}
+
+.preparacion__volver {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.preparacion__cabecera {
+    margin: 32px 0 24px;
+}
+
+.preparacion__etiqueta {
+    margin: 0 0 12px;
+    color: var(--rojo);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.preparacion__cabecera h1 {
+    margin: 0;
+    font-size: clamp(34px, 4vw, 52px);
+}
+
+.preparacion__cabecera>p:last-child {
+    color: var(--gris);
+    font-size: 16px;
+    line-height: 1.6;
+}
+.preparacion__columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.preparacion__instrucciones,
+.preparacion__ajustes {
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid var(--borde);
+    background: white;
+}
+
+.preparacion h2 {
+    margin: 0 0 12px;
+    font-size: 25px;
+    letter-spacing: -0.04em;
+}
+
+.preparacion__descripcion {
+    margin: 0 0 24px;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.instrucciones-voto {
+    display: grid;
+    gap: 26px;
+    margin: 28px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.instrucciones-voto li {
+    display: flex;
+    align-items: start;
+    gap: 16px;
+}
+
+.instrucciones-voto__numero {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    background: #edf0f9;
+    color: var(--azul);
+    font-weight: 900;
+}
+
+.instrucciones-voto h3 {
+    margin: 3px 0 8px;
+    font-size: 17px;
+}
+
+.instrucciones-voto p {
+    margin: 0;
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.preparacion__consejo {
+    padding: 18px;
+    border-left: 3px solid var(--rojo);
+    background: #f7f8fc;
+}
+
+.preparacion__consejo strong {
+    font-size: 13px;
+}
+
+.preparacion__consejo p {
+    margin: 8px 0 0;
+    color: var(--gris);
+    font-size: 12px;
+    line-height: 1.7;
+}
+.preparacion__campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.preparacion__campos label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.preparacion__campos input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid #b9c3d6;
+    border-radius: 0;
+    background: white;
+    color: var(--azul);
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.preparacion__campos p {
+    margin: 9px 0 0;
+    color: var(--gris);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.campo-unidad {
+    position: relative;
+}
+
+.campo-unidad input {
+    padding-right: 85px;
+}
+
+.campo-unidad>span {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    color: var(--gris);
+    font-size: 11px;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+.calibracion-simulada {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.preparacion__calibracion {
+    margin-top: 26px;
+    padding: 22px;
+    border: 1px solid var(--borde);
+    background: #f8f9fc;
+}
+
+.estado-calibracion {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #fff0dc;
+    color: #85530a;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+.estado-calibracion__punto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.estado-calibracion--listo {
+    display: none;
+    background: #e3f3e9;
+    color: #20613e;
+}
+
+.preparacion__calibracion h3 {
+    margin: 20px 0 10px;
+    font-size: 20px;
+    letter-spacing: -0.035em;
+}
+
+.preparacion__calibracion>p {
+    margin: 0;
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.boton-calibracion {
+    display: block;
+    margin-top: 20px;
+    padding: 14px;
+    border: 1px solid var(--azul);
+    background: white;
+    color: var(--azul);
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+}
+
+.boton-calibracion:hover {
+    background: #edf0f9;
+}
+
+.boton-calibracion__listo {
+    display: none;
+}
+.preparacion__continuar {
+    margin-top: 20px;
+}
+
+.preparacion__bloqueado,
+.preparacion__empezar {
+    display: block;
+    padding: 18px;
+    font-size: 15px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.preparacion__bloqueado {
+    background: #e8ebf2;
+    color: #687389;
+}
+
+.preparacion__empezar {
+    display: none;
+    background: var(--rojo);
+    color: white;
+}
+
+.preparacion__empezar:hover {
+    background: #cc1738;
+}
+
+.preparacion__prototipo {
+    margin: 14px 0 0;
+    color: var(--gris);
+    font-size: 10px;
+    line-height: 1.6;
+}
+.calibracion-simulada:checked~.preparacion__calibracion {
+    border-color: #9acbad;
+    background: #f1f9f4;
+}
+
+.calibracion-simulada:checked~.preparacion__calibracion .estado-calibracion--pendiente,
+.calibracion-simulada:checked~.preparacion__calibracion .boton-calibracion__pendiente {
+    display: none;
+}
+
+.calibracion-simulada:checked~.preparacion__calibracion .estado-calibracion--listo {
+    display: inline-flex;
+}
+
+.calibracion-simulada:checked~.preparacion__calibracion .boton-calibracion__listo {
+    display: inline;
+}
+
+.calibracion-simulada:checked~.preparacion__continuar .preparacion__bloqueado {
+    display: none;
+}
+
+.calibracion-simulada:checked~.preparacion__continuar .preparacion__empezar {
+    display: block;
+}
+
+.calibracion-simulada:focus-visible~.preparacion__calibracion .boton-calibracion {
+    outline: 3px solid #2967ee;
+    outline-offset: 4px;
+}
+
+.preparacion__campos input:focus-visible {
+    outline: 3px solid #2967ee;
+    outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+    .preparacion__columnas {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 540px) {
+
+    .preparacion__instrucciones,
+    .preparacion__ajustes {
+        padding: 22px 18px;
+    }
+
+    .preparacion__campos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ajustes para React: el botón era un <label> en el prototipo */
+.boton-calibracion {
+    width: 100%;
+    font: inherit;
+    cursor: pointer;
+}
+
+.boton-calibracion:disabled {
+    cursor: progress;
+    opacity: 0.7;
+}
+
+/* Casilla oculta que controla los estados visuales */
+.calibracion-simulada {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}

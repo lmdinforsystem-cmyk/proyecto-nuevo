@@ -1,0 +1,799 @@
+/* Página de resultados (todo dentro de .vista-resultados para no chocar con otras páginas) */
+
+.vista-resultados, .vista-resultados * {
+    box-sizing: border-box;
+}
+
+.vista-resultados {
+    --azul: #121b48;
+    --rojo: #ec2145;
+    --gris: #5c647b;
+    --borde: #dce0ec;
+    --fondo: #f5f6fb;
+}
+
+.vista-resultados {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--azul);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.vista-resultados a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.vista-resultados a:focus-visible {
+    outline: 3px solid #2967ee;
+    outline-offset: 5px;
+}
+
+/* Cabecera original */
+.vista-resultados .cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    min-height: 76px;
+    padding: 14px 5vw;
+    border-bottom: 1px solid var(--borde);
+    background: white;
+}
+
+.vista-resultados .marca {
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+}
+
+.vista-resultados .marca span {
+    display: block;
+}
+
+.vista-resultados .cabecera-edicion {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.vista-resultados .cabecera-edicion span {
+    display: block;
+    margin-top: 5px;
+    color: var(--gris);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+}
+
+.vista-resultados .cabecera__acciones {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.vista-resultados .enlace-historial {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vista-resultados .enlace-historial:hover {
+    color: var(--rojo);
+}
+
+.vista-resultados .fecha {
+    padding: 9px 12px;
+    border: 1px solid var(--borde);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Estructura */
+.vista-resultados .resultados {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 5vw 40px;
+}
+
+.vista-resultados .resultados__navegacion {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 34px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vista-resultados .resultados__navegacion a:last-child {
+    color: var(--rojo);
+}
+
+.vista-resultados .titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+    margin-bottom: 34px;
+}
+
+.vista-resultados .titulo__etiqueta {
+    margin: 0 0 12px;
+    color: var(--rojo);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.vista-resultados .titulo h1 {
+    margin: 0;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 900;
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+}
+
+.vista-resultados .titulo h1+p {
+    margin: 14px 0 0;
+    color: var(--gris);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.vista-resultados .titulo__estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #e7f4ed;
+    color: #226442;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.vista-resultados .titulo__estado>span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Catálogo de resultados */
+.vista-resultados .encabezado-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.vista-resultados .encabezado-seccion h2 {
+    margin: 0;
+    font-size: 23px;
+    letter-spacing: -0.035em;
+}
+
+.vista-resultados .encabezado-seccion>span {
+    color: var(--gris);
+    font-size: 12px;
+}
+
+.vista-resultados .candidaturas {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 26px 12px;
+}
+
+.vista-resultados .candidato {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-top: 18px;
+}
+
+.vista-resultados .retrato {
+    position: relative;
+    isolation: isolate;
+    height: 130px;
+}
+
+.vista-resultados .retrato::before {
+    position: absolute;
+    z-index: -1;
+    top: 20px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: var(--partido);
+    content: "";
+}
+
+.vista-resultados .retrato img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.vista-resultados .candidato__contenido {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 10px 9px;
+    border: 1px solid var(--borde);
+    border-top: 0;
+    background: white;
+}
+
+.vista-resultados .candidato h3 {
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.vista-resultados .candidato__contenido>p {
+    margin: auto 0 9px;
+    color: var(--gris);
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.vista-resultados .candidato__datos {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--borde);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vista-resultados .candidato__datos>strong {
+    white-space: nowrap;
+}
+
+.vista-resultados .candidato__datos>span {
+    display: grid;
+    justify-items: end;
+    gap: 3px;
+}
+
+.vista-resultados .candidato__datos b {
+    font-size: 15px;
+}
+
+.vista-resultados .candidato__datos small {
+    color: var(--gris);
+    font-size: 8px;
+}
+
+.vista-resultados .puesto {
+    position: absolute;
+    z-index: 2;
+    top: 26px;
+    left: 7px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    background: var(--azul);
+    color: white;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.vista-resultados .candidato--ganador .candidato__contenido {
+    border-bottom: 3px solid var(--rojo);
+}
+
+/* Barra de 100 escaños */
+.vista-resultados .reparto-lineal {
+    margin: 30px 0;
+}
+
+.vista-resultados .reparto-lineal h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.vista-resultados .barra-total {
+    display: flex;
+    height: 16px;
+    overflow: hidden;
+}
+
+.vista-resultados .barra-total>span {
+    flex: var(--escanos) 0 0;
+    background: var(--partido);
+}
+
+/* Hemiciclo y tabla */
+.vista-resultados .detalle {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.vista-resultados .detalle__izquierda {
+    display: grid;
+    gap: 24px;
+}
+
+.vista-resultados .panel {
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    background: white;
+}
+
+.vista-resultados .panel h2 {
+    margin: 0 0 24px;
+    font-size: 23px;
+    letter-spacing: -0.035em;
+}
+
+.vista-resultados .hemiciclo svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 28px auto 16px;
+}
+
+.vista-resultados .hemiciclo svg path {
+    stroke: var(--partido);
+}
+
+.vista-resultados .hemiciclo__numero {
+    fill: var(--azul);
+    font-size: 42px;
+    font-weight: 900;
+}
+
+.vista-resultados .hemiciclo__unidad {
+    fill: var(--gris);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.vista-resultados .hemiciclo>p {
+    margin: 16px 0 0;
+    color: var(--gris);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Ganador con los colores generales de la web */
+.vista-resultados .ganador {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 100px;
+    align-items: center;
+    gap: 20px;
+    min-height: 210px;
+    padding: 28px;
+    border-top: 5px solid var(--rojo);
+    border-radius: 6px;
+    background: var(--azul);
+    color: white;
+}
+
+.vista-resultados .ganador p {
+    margin: 0 0 16px;
+    color: #ff91a5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.vista-resultados .ganador h2 {
+    margin: 0 0 30px;
+    font-size: clamp(28px, 3vw, 40px);
+    letter-spacing: -0.045em;
+}
+
+.vista-resultados .ganador strong {
+    font-size: 17px;
+}
+
+.vista-resultados .ganador strong span {
+    margin: 0 10px;
+    color: #a9b0d1;
+}
+
+/* Fondo blanco para que el logo se lea con cualquier color */
+.vista-resultados .ganador img {
+    width: 100%;
+    height: 100px;
+    padding: 12px;
+    background: white;
+    object-fit: contain;
+}
+
+/* Recuento completo */
+.vista-resultados .tabla-contenedor {
+    overflow-x: auto;
+}
+
+.vista-resultados table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.vista-resultados thead th {
+    padding: 0 7px 12px;
+    border-bottom: 2px solid var(--azul);
+    color: var(--gris);
+    font-size: 9px;
+    text-align: right;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.vista-resultados thead th:first-child {
+    text-align: left;
+}
+
+.vista-resultados tbody tr {
+    border-bottom: 1px solid #e8ebf2;
+}
+
+.vista-resultados tbody tr:last-child {
+    border-bottom: 0;
+}
+
+.vista-resultados tbody th {
+    padding: 8px 6px 8px 0;
+    text-align: left;
+    font-weight: 400;
+}
+
+.vista-resultados .partido {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vista-resultados .partido img {
+    flex-shrink: 0;
+    width: 40px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.vista-resultados .partido>span {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.vista-resultados tbody td {
+    padding: 8px 7px;
+    font-size: 12px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.vista-resultados tbody td:last-child {
+    color: var(--azul);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.vista-resultados .col-barra {
+    width: 75px;
+}
+
+.vista-resultados .mini-barra {
+    display: block;
+    width: 68px;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #edf0f5;
+}
+
+.vista-resultados .mini-barra::before {
+    display: block;
+    width: var(--porcentaje);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--partido);
+    content: "";
+}
+
+.vista-resultados .fila-ganadora {
+    background: #edf2fc;
+}
+
+.vista-resultados .fila-ganadora th,
+.vista-resultados .fila-ganadora td {
+    font-weight: 800;
+}
+
+.vista-resultados .nota-tabla,
+.vista-resultados .nota-final {
+    color: var(--gris);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.vista-resultados .nota-tabla {
+    margin: 20px 0 0;
+}
+
+.vista-resultados .nota-final {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--borde);
+}
+
+/* Colores de los partidos.
+   Los 10 ya definidos conservan su color original.
+   Los restantes son provisionales hasta confirmar sus logos. */
+.vista-resultados .p1 {
+    --partido: #7c3aed;
+}
+
+.vista-resultados .p2 {
+    --partido: #42d4f4;
+}
+
+.vista-resultados .p3 {
+    --partido: #f032e6;
+}
+
+.vista-resultados .p4 {
+    --partido: #946427;
+}
+
+.vista-resultados .p5 {
+    --partido: #82959e;
+}
+
+.vista-resultados .p6 {
+    --partido: #a283ba;
+}
+
+.vista-resultados .p7 {
+    --partido: #f66b9c;
+}
+
+.vista-resultados .p8 {
+    --partido: #2d6953;
+}
+
+.vista-resultados .p9 {
+    --partido: #e6beff;
+}
+
+.vista-resultados .p10 {
+    --partido: #858900;
+}
+
+.vista-resultados .p11 {
+    --partido: #469990;
+}
+
+.vista-resultados .p12 {
+    --partido: #4363d8;
+}
+
+.vista-resultados .p13 {
+    --partido: #f58231;
+}
+
+.vista-resultados .p14 {
+    --partido: #3cb44b;
+}
+
+.vista-resultados .p15 {
+    --partido: #b8cc24;
+}
+
+.vista-resultados .p16 {
+    --partido: #e6194b;
+}
+
+.vista-resultados .p17 {
+    --partido: #911eb4;
+}
+
+.vista-resultados .solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Adaptación a otras pantallas */
+@media (min-width: 1600px) {
+    .vista-resultados .resultados {
+        padding-right: 32px;
+        padding-left: 32px;
+    }
+}
+
+@media (max-width: 1150px) {
+    .vista-resultados .candidaturas {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .vista-resultados .detalle {
+        grid-template-columns: 1fr;
+    }
+
+    .vista-resultados .detalle__izquierda {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: start;
+    }
+
+    .vista-resultados .ganador {
+        grid-template-columns: 1fr;
+    }
+
+    .vista-resultados .ganador img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .vista-resultados .cabecera-edicion {
+        display: none;
+    }
+}
+
+@media (max-width: 750px) {
+    .vista-resultados .titulo {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .vista-resultados .candidaturas {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .vista-resultados .detalle__izquierda {
+        grid-template-columns: 1fr;
+    }
+
+    .vista-resultados .ganador {
+        grid-template-columns: minmax(0, 1fr) 90px;
+    }
+
+    .vista-resultados .col-barra {
+        display: none;
+    }
+
+    .vista-resultados .cabecera__acciones {
+        align-items: end;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 500px) {
+    .vista-resultados .cabecera {
+        gap: 16px;
+    }
+
+    .vista-resultados .marca {
+        font-size: 16px;
+    }
+
+    .vista-resultados .fecha,
+    .vista-resultados .enlace-historial {
+        font-size: 9px;
+    }
+
+    .vista-resultados .candidaturas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
+    }
+
+    .vista-resultados .retrato {
+        height: 160px;
+    }
+
+    .vista-resultados .candidato h3 {
+        font-size: 14px;
+    }
+
+    .vista-resultados .candidato__contenido>p {
+        font-size: 11px;
+    }
+
+    .vista-resultados .panel {
+        padding: 20px 14px;
+    }
+
+    .vista-resultados .encabezado-seccion {
+        align-items: start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .vista-resultados .partido {
+        gap: 6px;
+    }
+
+    .vista-resultados .partido img {
+        width: 28px;
+    }
+
+    .vista-resultados .partido>span {
+        font-size: 11px;
+    }
+
+    .vista-resultados tbody td {
+        padding-right: 4px;
+        padding-left: 4px;
+        font-size: 11px;
+    }
+
+    .vista-resultados thead th {
+        padding-right: 4px;
+        padding-left: 4px;
+        font-size: 8px;
+    }
+}
+
+.vista-resultados .ganador {
+    grid-template-columns: minmax(140px, 42%) minmax(0, 1fr);
+    gap: 26px;
+    min-height: 250px;
+}
+
+.vista-resultados .ganador img {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: 190px;
+    padding: 14px;
+    object-fit: contain;
+}
+
+.vista-resultados .ganador>div {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.vista-resultados .ganador h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    overflow-wrap: anywhere;
+}
+
+.vista-resultados .ganador strong {
+    display: block;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+@media (max-width: 500px) {
+    .vista-resultados .ganador {
+        grid-template-columns: 1fr;
+    }
+
+    .vista-resultados .ganador img {
+        grid-column: 1;
+        grid-row: 1;
+        height: 180px;
+    }
+
+    .vista-resultados .ganador>div {
+        grid-column: 1;
+        grid-row: 2;
+    }
+}

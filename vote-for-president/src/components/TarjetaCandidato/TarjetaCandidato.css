@@ -1,0 +1,236 @@
+/* Ficha de cada candidatura */
+
+.candidaturas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.candidatura {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-top: 7px solid var(--partido);
+    background: white;
+}
+
+.candidatura__partido {
+    display: flex;
+    align-items: start;
+    gap: 12px;
+    min-height: 88px;
+    padding: 22px 22px 16px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.candidatura__numero {
+    padding-top: 3px;
+    color: var(--gris);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.candidatura__partido h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+}
+
+.candidatura__identidad {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 22px 0;
+}
+
+.candidatura__retrato {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 76px;
+    height: 92px;
+    background: var(--partido);
+}
+
+.candidatura__retrato>span {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #ffffffdc;
+    color: var(--azul);
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.candidatura__retrato img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.candidatura__cargo {
+    margin: 0 0 7px;
+    color: var(--gris);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+}
+
+.candidatura__identidad h3 {
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+}
+
+.candidatura blockquote {
+    margin: 24px 22px;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.35;
+}
+
+.candidatura__propuesta {
+    flex: 1;
+    margin: 0 22px 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--borde);
+}
+
+.candidatura__propuesta>span {
+    color: var(--gris);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.candidatura__propuesta p {
+    margin: 10px 0 0;
+    color: var(--gris);
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.candidatura__pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 13px 22px;
+    border-top: 1px solid var(--borde);
+    background: #f9fafc;
+}
+
+.candidatura__pie>span {
+    color: var(--gris);
+    font-size: 8px;
+    letter-spacing: 0.08em;
+}
+
+.candidatura__pie strong {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.07em;
+}
+
+@media (max-width: 1050px) {
+    .candidaturas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+
+    .candidaturas {
+        grid-template-columns: 1fr;
+    }
+}
+.candidatura__partido {
+    align-items: center;
+    min-height: 110px;
+    gap: 16px;
+}
+
+.candidatura__logo {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+    overflow: hidden;
+    border: 1px solid #121b481a;
+    background: var(--partido);
+}
+
+.candidatura__logo>span {
+    padding: 5px;
+    background: #ffffffdc;
+    color: var(--azul);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.candidatura__logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.candidatura__identidad {
+    align-items: center;
+    gap: 18px;
+}
+
+.candidatura__retrato {
+    width: 112px;
+    height: 142px;
+}
+
+.candidatura__retrato>span {
+    width: 74px;
+    height: 74px;
+    font-size: 30px;
+}
+
+.candidatura__identidad h3 {
+    font-size: 22px;
+}
+
+.candidatura__cargo {
+    font-size: 9px;
+}
+.candidatura blockquote {
+    font-size: 24px;
+}
+
+.candidatura__propuesta>span {
+    font-size: 11px;
+}
+
+.candidatura__propuesta p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+@media (min-width: 1051px) and (max-width: 1200px) {
+    .candidaturas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 400px) {
+    .candidatura__identidad {
+        flex-direction: column;
+        align-items: start;
+    }
+}
